@@ -46,40 +46,10 @@ Refer to [Using LemmaSDK API](./Using-LemmaSDK-API) for detailed steps to follow
 Initialization of LemmaSDK library
 LemmaSDK needs to have SD cards write permission for a better user experience; LemmaSDK pre-downloads the ads and plays them from local storage. 
 
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## Integration
 Sample Java Code:  
 
+```
 protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -142,10 +112,8 @@ sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
             }
         });
     }
-
-
-
-// To use internal storage paas true flag while initialiazing  LemmaSDK (For android 12 and above)
+```
+#### To use internal storage paas true flag while initialiazing  LemmaSDK (For android 12 and above)
  private void loadAd() {
 
         // to use  internal storage  set flag as true 
