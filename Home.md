@@ -74,7 +74,7 @@ protected void onCreate(Bundle savedInstanceState) {
             @Override
             public void onClick(View view) {
                 Log.d(TAG,"showBtn click...");
-sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
+                sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
                 renderAd(sharedVideoManagerInstance)
             }
         });
@@ -156,7 +156,6 @@ sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
 }
 ```
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 In the above sample code
 
 * LMWSharedVideoManager.getInstance();:  It creates a singleton instance.  
@@ -217,15 +216,18 @@ public void onAdEvent(AD_EVENT event) {
 
 The above callback is invoked by SDK on various Ad events. Below table has detailed lists of Ad events. the Application code can implement the behavior required for each Ad Event; Some of these events are optional to implement;
 
-| Event  | Description |
-| ------------- | ------------- |
-| AD_LOADED  | Ad has Loaded and ready to be played|
-| AD_STARTED  | Ad has started playing  |
-| AD_FIRST_QUARTILE  | Ad has completed 25% of its content |
-| AD_MID_POINT  | Ad has completed 50% of its content |
-| AD_THIRD_QUARTILE  | Ad has completed 75% of its content |
-| AD_COMPLETED  | Ad has completed 100% of its content |
-| AD_LOOP_COMPLETED  | Ad has completed whole ad loop |
+# Ad Events
+
+| Event | Description |
+| --- | --- |
+| `AD_LOADED` | Ad has Loaded and ready to be played |
+| `AD_STARTED` | Ad has started playing |
+| `AD_FIRST_QUARTILE` | Ad has completed 25% of its content |
+| `AD_MID_POINT` | Ad has completed 50% of its content |
+| `AD_THIRD_QUARTILE` | Ad has completed 75% of its content |
+| `AD_COMPLETED` | Ad has completed 100% of its content |
+| `AD_LOOP_COMPLETED` | Ad has completed whole ad loop |
+
 
 Get statistics of running ad loop:
 
