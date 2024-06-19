@@ -35,7 +35,7 @@ dependencies {
 ```
 
 ## Downloads
-Download SDK archive from [Lemma Ads SDK AAR](https://github.com/lmsdkdev/lemma-sdk-samples/blob/master/sampleapp/lemmaadssdk/lemmaadssdk.aar) & integrate this in your Android project.
+Download SDK archive from [Lemma Ads SDK AAR](https://github.com/lemmamedia/lemma-pdooh-sdk/blob/master/lemmasdk/lemmasdk.aar) & integrate this in your Android project.
 
 _Older releases can be found at release page: [Releases](https://github.com/lmsdkdev/lemma-sdk-samples/releases)_
 
