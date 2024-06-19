@@ -26,14 +26,12 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.8.5'
 }
 ``` 
-
 #### Add permissions in your apps `AndroidManifest.xml` file.
 ```
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 ```
-
 ## Downloads
 Download SDK archive from [Lemma Ads SDK AAR](https://github.com/lemmamedia/lemma-pdooh-sdk/blob/master/lemmasdk/lemmasdk.aar) & integrate this in your Android project.
 
@@ -42,36 +40,30 @@ _Older releases can be found at release page: [Releases](https://github.com/lemm
 <!---## Using LemmaSDK API
 Refer to [Using LemmaSDK API](./Using-LemmaSDK-API) for detailed steps to follow in your application code. -->
 
-
 Initialization of LemmaSDK library
 LemmaSDK needs to have SD cards write permission for a better user experience; LemmaSDK pre-downloads the ads and plays them from local storage. 
 
 ## Integration
 Sample Java Code:  
 
+#### Activity code
 ```
 protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.adload_activity);
-
-        getWindow().getDecorView().setSystemUiVisibility(
+       getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                         | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                         | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                         | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION // hide nav bar
                         | View.SYSTEM_UI_FLAG_FULLSCREEN // hide status bar
                         | View.SYSTEM_UI_FLAG_IMMERSIVE);
-
         prefetchBtn = (Button) findViewById(R.id.prefetch);
         prefetchBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Log.d(TAG,"prefetch click...");
-             
-                    checkPermissionAndLoadAd();
-                
-
+                    checkPermissionAndLoadAd();        
             }
         });
 
@@ -84,13 +76,13 @@ protected void onCreate(Bundle savedInstanceState) {
                 Log.d(TAG,"showBtn click...");
 sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
                 renderAd(sharedVideoManagerInstance)
-               
             }
         });
-
     }
+```
+#### Check and Grant Permissions
+```
     public void checkPermissionAndLoadAd() {
-
         String listPermissionsNeeded[] = {Manifest.permission.WRITE_EXTERNAL_STORAGE,
                 Manifest.permission.ACCESS_COARSE_LOCATION};
 
@@ -101,7 +93,9 @@ sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
             ActivityCompat.requestPermissions(this, listPermissionsNeeded, REQUEST_ID_MULTIPLE_PERMISSIONS);
         }
     }
-
+```
+#### Initialize LemmaSDK
+``` 
     private void loadAd() {
 
        LemmaWSDK.init(this, new LemmaSDKImpl.SDKInitListener() {
@@ -113,9 +107,10 @@ sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
         });
     }
 ```
-#### To use internal storage paas true flag while initialiazing  LemmaSDK (For android 12 and above)
- private void loadAd() {
 
+#### To use internal storage paas true flag while initialiazing  LemmaSDK (For android 12 and above)
+```
+ private void loadAd() {
         // to use  internal storage  set flag as true 
        LemmaWSDK.init(this, true,new LemmaSDKImpl.SDKInitListener() {
             @Override
@@ -156,12 +151,10 @@ sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
                 // Called after retry count exhausts
                 Log.d("No-content","No-content");
             }
-
         });
-    }
-
- 
+    } 
 }
+```
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 In the above sample code
