@@ -7,7 +7,7 @@ Please follow this document to integrate LemmaSDK into your android application.
   - `publisher_id_string` : This is the lemma partner identifier using which the LemmaSDK can authenticate and get the ads.
   - `ad_unit_id_string`: This will be used to identify the device where the partner is running this application;To get this 
     information please contact lemma sales/support team at support@lemmatechnologies.com 
-   For Test Ads Use Publisher ID:169 , Banner Ad-Unit id:14688 , Video Ad-Unit id:14687
+   For Test Ads Use Publisher ID:169 ,  Ad-Unit id:10910 
 
 ## Dependencies
 #### Add dependencies in Apps gradle file
