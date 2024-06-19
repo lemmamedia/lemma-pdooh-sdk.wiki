@@ -108,7 +108,7 @@ sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
     }
 ```
 
-#### To use internal storage paas true flag while initialiazing  LemmaSDK (For android 12 and above)
+#### To use internal storage 
 ```
  private void loadAd() {
         // to use  internal storage  set flag as true 
@@ -120,27 +120,27 @@ sharedVideoManagerInstance = LMWSharedVideoManager.getInstance();
             }
         });
     }
-
+```
+#### Fetch ads
     private void prefetchAd(){
-
     final LMWSharedVideoManager sharedVideoManager = LMWSharedVideoManager.getInstance();
    
        LMWConfig config = new LMWConfig();
 
-        //Set publisher ID and Ad-Unit id
-       LMWAdRequest adRequest = new LMWAdRequest("1", "7342");
+       //Set publisher ID and Ad-Unit id
+       LMWAdRequest adRequest = new LMWAdRequest("169", "10910");
 
         //To set the Server end Point
         adRequest.setAdServerBaseURL("http://lemmamedia.com/lemma/servad");
-       
-       
         config.setExecuteImpressionInWebContainer(true);
 
         //it will try to retry the content from server if there is no-content available
         sharedVideoManager.setRetryCount(2);
 
        sharedVideoManager.prepare(this,adRequest, config);
+
         sharedVideoManager.prefetch(new LMSharedVideoManagerPrefetchCallback() {
+
             @Override
             public void onSuccess() {
                 showBtn.setVisibility(View.VISIBLE);
