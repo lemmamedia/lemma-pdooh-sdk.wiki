@@ -122,6 +122,7 @@ protected void onCreate(Bundle savedInstanceState) {
     }
 ```
 #### Fetch ads
+```
     private void prefetchAd(){
     final LMWSharedVideoManager sharedVideoManager = LMWSharedVideoManager.getInstance();
    
@@ -154,51 +155,40 @@ protected void onCreate(Bundle savedInstanceState) {
         });
     } 
 }
+
 ```
+#### Explanation
+ * `LMWSharedVideoManager.getInstance()`: It creates a singleton instance, which can be used in multiple activities. 
+ * `adRequest`: Valid `LMAdRequest` object having `publisher_id_string` and `ad_unit_id_string`. 
+ * `LMWSharedVideoManagerPrefetchCallback`: Class object which implements `LMSharedVideoManagerPrefetchCallback` abstract class methods. 
+ * `publisher_id_string`: Valid publisher ID string shared by Lemma. 
+ * `ad_unit_id_string`: Valid ad unit ID string shared by Lemma. 
+ * `prepare`: It will create an ad request for advertisement.
+ * `prefetch`: It will download the advertisement content in the background.
+ * `setRetryCount`: It will set the retry count for ad requests if the server fails to serve content. 
+ * `setPrefetchNextLoop`: By default, the value is false. If the API value is set to true, it will download advertisements while playing the 
+    current loop.
 
-In the above sample code
+## Interact with LemmaSDK Listener Methods
 
-* LMWSharedVideoManager.getInstance();:  It creates a singleton instance.  
-   which can be used in multiple activities
-
-* adRequest : Valid LMAdRequest object having publisher_id_string and ad_unit_id_string.
- 
-* LMWSharedVideoManagerPrefetchCallback : Class object which implements `LMSharedVideoManagerPrefetchCallback` abstract class methods
-
-* publisher_id_string : Valid publisher id string shared by Lemma
-
-* ad_unit_id_string : Valid ad unit id id string shared by Lemma
-
-* prepare: It will create ad request for advertisement .
-
-* prefetch : It will download the Advertisment content in Background.
-
-* setRetryCount : It will set the retry count ad request if server fails to server content.
-
-*setPrefetchNextLoop : By default value is false if API value set true than it will download advertisement 
- while playing current loop.
-
-
-
- Interact with LemmaSDK  listener methods
-
-Success Call Back:
-
+ #### Success Call Back:
+```
 public void Success() {
    // Log Error
 }
-
+```
 :Above callback is invoked by SDK when the Ad manager ready to play or process the ad.
 
-Error call back:
-
+#### Error call back:
+```
 public void onFailure() {
    // Log Error
 }
-
+```
 :Above callback is invoked by SDK when the Ad manager fails to play or process the ad or there is no content.
 
-Ad event call back:
+#### Ad event call back:
+```
 @Override
 public void onAdEvent(AD_EVENT event) {
     switch (event) {
@@ -213,7 +203,7 @@ public void onAdEvent(AD_EVENT event) {
             break;
     }
 }
-
+```
 The above callback is invoked by SDK on various Ad events. Below table has detailed lists of Ad events. the Application code can implement the behavior required for each Ad Event; Some of these events are optional to implement;
 
 # Ad Events
@@ -229,7 +219,7 @@ The above callback is invoked by SDK on various Ad events. Below table has detai
 | `AD_LOOP_COMPLETED` | Ad has completed whole ad loop |
 
 
-Get statistics of running ad loop:
+#### Get statistics of running ad loop:
 
 | Method| Description |
 | ------------- | ------------- |
@@ -238,49 +228,9 @@ Get statistics of running ad loop:
 |mVAdManager.getCurrentAdLoopStat().getCurrentAdCreativeName() | Returns the current playing Creative Name|
 |sharedVideoManager.getCurrentAdLoopStat().getCurrentAdDuration() | Returns the Current ad duration in second |
 
-Example:
-
+### Example:
 Log.i(TAG, "" + sharedVideoManager.getCurrentAdLoopStat());
 
-Video manager cleanup:
+### Video manager cleanup:
 When `sharedVideoManager.startAd();` called, SDK will start playing ads on ViewGroup region provided by host application. To stop ads playing call `   sharedVideoManager.destroySharedInstance();` for cleanup.
 After this you should not call any method on `sharedVideoManager`. If you want to show ads from SDK again you have to create new 'LMVideoAdManager' instance.
-
-Example:
-
-  sharedVideoManager.destroySharedInstance();
-
-API DETAILS:
-
-Configure SDK to play previously downloaded ad loop 
-To enalble, this feature create an instance of `LMConfig` and set `playLastSavedLoop` to true and pass it to LMVideoAdManager constructor.
-
-Example:
-                LMConfig config = new LMConfig();
-                config.setPlayLastSavedLoop(true);
-> By default this will be in disabled state.
-
-
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-This will set the retry ad request count to server in case of ad Request fail. 
-
-Example:
-               sharedVideoManager.setRetryCount(4);
-
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-This will help to start the  downloading new  content for next loop cycle in background and keep queue ready to serve next loop
-
-Example:
-           sharedVideoManager.setPrefetchNextLoop(true);
-
->By default this will be in disabled state and Default Value is False.
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
- Change the Server End point 
-
-Example:
-adRequest.setAdServerBaseURL("http://sandbox.lemmatechnologies.com/lemma/servad");
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-Set The TimeZone
-
-Example:
-adRequest.setTimeZone(TimeZone.getTimeZone("Asia/Kolkata"));
