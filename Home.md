@@ -37,7 +37,7 @@ dependencies {
 ## Downloads
 Download SDK archive from [Lemma Ads SDK AAR](https://github.com/lemmamedia/lemma-pdooh-sdk/blob/master/lemmasdk/lemmasdk.aar) & integrate this in your Android project.
 
-_Older releases can be found at release page: [Releases](https://github.com/lmsdkdev/lemma-sdk-samples/releases)_
+_Older releases can be found at release page: [Releases](https://github.com/lemmamedia/lemma-pdooh-sdk/releases)_
 
 <!---## Using LemmaSDK API
 Refer to [Using LemmaSDK API](./Using-LemmaSDK-API) for detailed steps to follow in your application code. -->
