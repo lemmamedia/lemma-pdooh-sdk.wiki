@@ -20,10 +20,10 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.squareup.okhttp3:okhttp:3.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.7.2'
     implementation 'com.liulishuo.filedownloader:library:1.7.5'
-    implementation 'com.squareup.picasso:picasso:2.5.2'
-    implementation 'com.google.code.gson:gson:2.8.5'
+    implementation 'com.squareup.picasso:picasso:2.8'
+    implementation 'com.google.code.gson:gson:2.8.6'
 }
 ``` 
 #### Add permissions in your apps `AndroidManifest.xml` file.
